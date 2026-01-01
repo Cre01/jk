@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year Maha 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Pacifico&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(180deg, #070720, #120a2f, #2a0f44);
+  overflow: hidden;
+  font-family: 'Quicksand', sans-serif;
+  color: white;
+}
+
+/* PURE CSS STARS (no images) */
+.stars {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1px 1px at 10% 20%, white, transparent),
+    radial-gradient(1px 1px at 30% 80%, white, transparent),
+    radial-gradient(1px 1px at 50% 40%, white, transparent),
+    radial-gradient(2px 2px at 70% 60%, white, transparent),
+    radial-gradient(1px 1px at 85% 25%, white, transparent),
+    radial-gradient(2px 2px at 20% 60%, white, transparent),
+    radial-gradient(1px 1px at 60% 15%, white, transparent);
+  background-size: 250px 250px;
+  opacity: 0.6;
+  animation: twinkle 6s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.4; }
+  to { opacity: 0.8; }
+}
+
+.container {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(18px);
+  border-radius: 34px;
+  padding: 42px 36px;
+  width: 420px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(255,140,210,0.35);
+  animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.015); }
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 34px;
+  color: #ffb8e6;
+}
+
+.year {
+  font-size: 46px;
+  color: #ffd4f0;
+  margin-bottom: 18px;
+}
+
+.name {
+  color: #ff9ad5;
+  font-weight: 600;
+  text-shadow: 0 0 12px rgba(255,154,213,0.8);
+}
+
+.message {
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: #fbe6f5;
+  opacity: 0;
+  animation: reveal 1.5s ease forwards;
+  animation-delay: 2s;
+}
+
+@keyframes reveal {
+  to { opacity: 1; }
+}
+
+button {
+  margin-top: 18px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(45deg, #ff7ac8, #ff4fa3);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(255,79,163,0.45);
+}
+
+.music-controls {
+  margin-top: 12px;
+}
+
+.music-controls input {
+  width: 130px;
+}
+
+.signature {
+  margin-top: 18px;
+  font-size: 13px;
+  color: #ffc6e8;
+}
+
+/* floating hearts */
+.heart {
+  position: absolute;
+  font-size: 18px;
+  animation: floatUp 7s linear forwards;
+}
+@keyframes floatUp {
+  to { transform: translateY(-120vh) scale(1.6); opacity: 0; }
+}
+
+/* heart fireworks */
+.spark {
+  position: absolute;
+  font-size: 16px;
+  animation: pop 1.2s ease-out forwards;
+}
+@keyframes pop {
+  to { transform: scale(2.5); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="حسين غزال - كل سنة حبك اظل  Hussain Ghazal - Kol Sana Hobak (Official Lyric Video).mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <div class="card">
+    <h1>Happy New Year</h1>
+    <div class="year">2026 ✨</div>
+
+    <div class="message">
+      To my <span id="name" class="name"></span>,<br><br>
+      As this year begins, I hope your heart feels lighter,
+      your days feel calmer,
+      and every little moment reminds you
+      how deeply special you are 🤍<br><br>
+      I wish you peace, warmth,
+      and a year that treats you gently.
+    </div>
+
+    <button onclick="celebrate()">Make a wish 💫</button>
+
+    <div class="music-controls">
+      <button onclick="toggleMusic()" id="musicBtn">💗 play song</button><br>
+      <input type="range" min="0" max="1" step="0.01" value="0.4" oninput="setVolume(this.value)">
+    </div>
+
+    <div class="signature">Yours Forever n ever 🤍</div>
+  </div>
+</div>
+
+<script>
+/* typewriter name */
+const text = "Maha";
+let i = 0;
+const nameEl = document.getElementById("name");
+function typeName() {
+  if (i < text.length) {
+    nameEl.textContent += text[i];
+    i++;
+    setTimeout(typeName, 350);
+  }
+}
+typeName();
+
+/* hearts follow mouse */
+document.addEventListener("mousemove", e => {
+  if (Math.random() > 0.93) {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.textContent = "💗";
+    h.style.left = e.clientX + "px";
+    h.style.top = e.clientY + "px";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 7000);
+  }
+});
+
+/* fireworks */
+function celebrate() {
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement("div");
+    s.className = "spark";
+    s.textContent = "💖";
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.top = Math.random() * 100 + "vh";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1200);
+  }
+}
+
+/* music */
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+music.volume = 0.4;
+
+function toggleMusic() {
+  if (music.paused) {
+    music.play();
+    musicBtn.textContent = "💞 pause song";
+  } else {
+    music.pause();
+    musicBtn.textContent = "💗 play song";
+  }
+}
+
+function setVolume(v) {
+  music.volume = v;
+}
+</script>
+
+</body>
+</html>
